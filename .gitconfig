@@ -49,14 +49,18 @@
     hunk-header-style = omit
     log-args = --stat
     log-args = --date=relative
-    file-header = stat
+    file-style = diffstat
     start-folded = true
 
 [merge]
     conflictStyle = zdiff3
 
 [pager]
-    diff = delta --tui
-    show = delta --tui
-    log = delta --tui
+    diff = delta tui
+    show = delta tui
+    log = delta tui
+
+[interactive]
+    diffFilter = delta --color-only
+
 
