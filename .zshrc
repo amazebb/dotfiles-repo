@@ -133,6 +133,15 @@ if command -v fzf &>/dev/null; then
         zle reset-prompt
     }
     zle -N fzf-history-widget
+    # CTRL-G - Browse the git log and branches (fzf-git script)
+    fzf-git-widget() {
+        fzf-git </dev/tty
+        # the prompt is built in precmd: rebuild it to show a branch switch
+        (( $+functions[_git_pre] )) && { _git_pre; _ps1; _rps1 }
+        zle reset-prompt
+    }
+    zle -N fzf-git-widget
+    bindkey '^G' fzf-git-widget
 else
     printf "Install fzf ? (y/N) " && read -r && [[ $REPLY =~ ^[Yy]$ ]] && brew install fzf
 fi
