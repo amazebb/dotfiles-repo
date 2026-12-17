@@ -49,7 +49,6 @@
     hunk-header-style = omit
     log-args = --stat
     log-args = --date=relative
-    file-style = diffstat
     start-folded = true
 
 [merge]
