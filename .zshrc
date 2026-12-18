@@ -128,7 +128,7 @@ if command -v fzf &>/dev/null; then
                 --header='History (?:Toggle preview)' \
                 --query="${LBUFFER}")
         if [[ -n "$selected" ]]; then
-            LBUFFER=$(printf '%s' "$selected" | sed 's/^[0-9-]* [0-9:]* //')
+            LBUFFER=$(printf '%s' "$selected" | sed 's/^[0-9-]* [0-9:]* *//')
         fi
         zle reset-prompt
     }
